@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-030158-145B-HigherOrderCStarAlgebraicSmaleMeanValueConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a commutative C*-algebra, let $n\\ge 2$, and take $a_1,\\ldots,a_n\\in A$. Put $P(t)=\\prod_{j=1}^n(t-a_j)$. The conjecture asks whether, for every $z\\in A$ with $P'(z)\\ne 0$, there is a single critical point $w\\in A$ with $P'(w)=0$ satisfying the following inequalities.\n\n$$\n\\frac{\\|P^{(k)}(z)\\|}{k!}\\,\\frac{\\|P(z)-P(w)\\|^{k-1}}{\\|P'(z)\\|^k}\\le 4^{k-1},\\qquad 2\\le k\\le n\n$$",
+          "title": "Higher-Order C*-Algebraic Smale Mean Value Conjecture",
+          "value": "The conjecture tests whether Smale’s scalar control of higher derivatives by a single critical value extends to commutative C*-algebra norms. In a product algebra, different coordinates can contribute the derivative and critical-value norms."
+        },
+        "zh": {
+          "statement": "设 $A$ 为交换 C*-代数，$n\\ge 2$，$a_1,\\ldots,a_n\\in A$。令 $P(t)=\\prod_{j=1}^n(t-a_j)$。猜想询问，对于每个满足 $P'(z)\\ne 0$ 的 $z\\in A$，是否存在一个满足 $P'(w)=0$ 的临界点 $w\\in A$，使得同一个 $w$ 满足下列各阶不等式。\n\n$$\n\\frac{\\|P^{(k)}(z)\\|}{k!}\\,\\frac{\\|P(z)-P(w)\\|^{k-1}}{\\|P'(z)\\|^k}\\le 4^{k-1},\\qquad 2\\le k\\le n\n$$",
+          "title": "高阶 C*-代数 Smale 中值猜想",
+          "value": "本题检验 Smale 标量定理中用同一个临界值控制各阶导数的估计，能否推广到交换 C*-代数的范数。在乘积代数中，导数范数与临界值差的范数可以由不同坐标达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Mahesh Krishna"
+        ],
+        "locator": "arXiv:2206.08154v1, §2, p. 6, Conjecture 2.5. The derivative is defined on p. 4.",
+        "path": "README.md",
+        "prior_credit": "Smale proved the scalar higher-order theorem, restated as Theorem 1.5. Krishna posed the C*-algebraic extension and proved its quadratic case in Theorem 2.6. TrureTuring’s pinned CStarSmaleHigherOrder.result gives a cubic counterexample in the supremum norm on ℂ × ℂ.",
+        "revision": "e91cac39139e111435bc0d043450a7d35bc084e9",
+        "sha256": "6c913e915757ec2be59b7ba17949d74c2691173559d03a1a56ea87374a58c843"
+      },
+      "state": "preparing",
+      "target_digest": "abf8d874133c62784aeb71b8645864d6549c11c3f28954e77f84645eab217eea"
+    }
+  }
 }
