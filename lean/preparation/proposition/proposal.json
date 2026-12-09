@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a commutative C*-algebra, let $n\\ge 2$, and take $a_1,\\ldots,a_n\\in A$.",
+      "id": "algebra-and-degree",
+      "lean_fragment": "∀ (A : Type) [CommCStarAlgebra A] (n : ℕ), 2 ≤ n → ∀ (a : Fin n → A) (z : A),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $P(t)=\\prod_{j=1}^n(t-a_j)$.",
+      "id": "split-factor-polynomial",
+      "lean_fragment": "let P : Polynomial A := ∏ j, (Polynomial.X - Polynomial.C (a j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $z\\in A$ with $P'(z)\\ne 0$",
+      "id": "noncritical-input",
+      "lean_fragment": "(Polynomial.derivative P).eval z ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a single critical point $w\\in A$ with $P'(w)=0$ satisfying the following inequalities.",
+      "id": "common-critical-point",
+      "lean_fragment": "∃ w : A, (Polynomial.derivative P).eval w = 0 ∧\n      ∀ k : ℕ, 2 ≤ k → k ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{\\|P^{(k)}(z)\\|}{k!}\\,\\frac{\\|P(z)-P(w)\\|^{k-1}}{\\|P'(z)\\|^k}\\le 4^{k-1},\\qquad 2\\le k\\le n",
+      "id": "higher-order-bound",
+      "lean_fragment": "‖((Polynomial.derivative)^[k] P).eval z‖ / (k.factorial : ℝ) *\n          (‖P.eval z - P.eval w‖ ^ (k - 1) / ‖(Polynomial.derivative P).eval z‖ ^ k) ≤\n          (4 : ℝ) ^ (k - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e91cac39139e111435bc0d043450a7d35bc084e9",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for one critical point satisfying the higher-order bounds from k = 2 through the degree of each split monic polynomial.",
+      "credit": "K. Mahesh Krishna proposed the C*-algebraic conjecture in 2022 and proved its quadratic case. Steve Smale proved the scalar theorem. The fixed TrureTuring result gives a cubic counterexample in ℂ × ℂ.",
+      "motivation": "Smale's scalar theorem uses one critical point to control every higher derivative. Krishna asks whether commutative C*-algebra norms admit the same estimate.",
+      "statement": "Let $A$ be a commutative C*-algebra, let $n\\ge 2$, and take $a_1,\\ldots,a_n\\in A$. Put $P(t)=\\prod_{j=1}^n(t-a_j)$. The conjecture asks whether, for every $z\\in A$ with $P'(z)\\ne 0$, there is a single critical point $w\\in A$ with $P'(w)=0$ satisfying the following inequalities.\n\n$$\n\\frac{\\|P^{(k)}(z)\\|}{k!}\\,\\frac{\\|P(z)-P(w)\\|^{k-1}}{\\|P'(z)\\|^k}\\le 4^{k-1},\\qquad 2\\le k\\le n\n$$",
+      "title": "Higher-Order C*-Algebraic Smale Mean Value Conjecture"
+    },
+    "zh": {
+      "contribution": "题目询问每个完全分裂的首一多项式在非临界点处，是否有同一个临界点满足从二阶到多项式次数的全部不等式。",
+      "credit": "K. Mahesh Krishna 于 2022 年提出该 C* 代数猜想并证明二次情形。Steve Smale 证明了标量定理。固定的 TrureTuring 声明给出 ℂ × ℂ 上的三次反例。",
+      "motivation": "Smale 的标量定理用同一个临界点控制各阶导数。Krishna 询问这一估计能否推广到交换 C* 代数的范数。",
+      "statement": "设 $A$ 为交换 C*-代数，$n\\ge 2$，$a_1,\\ldots,a_n\\in A$。令 $P(t)=\\prod_{j=1}^n(t-a_j)$。猜想询问，对于每个满足 $P'(z)\\ne 0$ 的 $z\\in A$，是否存在一个满足 $P'(w)=0$ 的临界点 $w\\in A$，使得同一个 $w$ 满足下列各阶不等式。\n\n$$\n\\frac{\\|P^{(k)}(z)\\|}{k!}\\,\\frac{\\|P(z)-P(w)\\|^{k-1}}{\\|P'(z)\\|^k}\\le 4^{k-1},\\qquad 2\\le k\\le n\n$$",
+      "title": "高阶 C*-代数 Smale 中值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-030158-145B-HigherOrderCStarAlgebraicSmaleMeanValueConjecture",
+  "review_scope": {
+    "boundary_cases": "Repeated roots are admitted. The smallest degree has only the second-order inequality. Both endpoints of the order range are included.",
+    "correspondence": {
+      "conclusion": "There exists one w with P′(w) = 0 and the displayed upper bound for every 2 ≤ k ≤ n.",
+      "correspondence": "The frozen English and published Chinese text agree on the domain, the position of the quantifier for w, the guards on k, and the real inequality. The Lean target is definitionally equal to the pinned claim.",
+      "definitions": "P is the split monic product, its formal derivative gives the omitted-factor formula on p. 4, and P^(k) is its kth formal derivative.",
+      "hypotheses": "A is commutative, n ≥ 2, all n factors come from elements of A, and P′(z) is nonzero. The frozen assumptions specify the unital complex Type 0 formalization.",
+      "reviewer": "site-review-BfSu3x8Rqg0vFOXcB60y_8PlnklPeHHwb62HG0nfOpo",
+      "scope": "Theorem 2.6 covers degree two and Theorem 1.5 covers scalar complex polynomials. The full algebraic conjecture spans every degree at least two. The cubic refutation lies in the stated unital class.",
+      "source_statement": "K. Mahesh Krishna, arXiv:2206.08154v1, §2, p. 6, Conjecture 2.5. Its versioned HTML anchor is https://arxiv.org/html/2206.08154v1#S2.Thmtheorem5. The 2026 journal version prints the same conjecture as 2.3 on p. 44."
+    },
+    "dependencies": "Fixed arXiv v1 and the journal cross-reference. Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and the independently compiled TrureTuring module at 150fa8326d7ceb83d193426db10090878718f520.",
+    "domains": "Unital complex commutative C*-algebras in Lean Type 0, natural degrees and orders, tuples of roots in A, and real norm inequalities.",
+    "nonvacuity": "At zero the cubic witness has an invertible derivative and four critical points. Every one violates the second-order inequality.",
+    "preparer": "site-publication-e91cac39139e111435bc0d043450a7d35bc084e9",
+    "reviewer": "site-review-BfSu3x8Rqg0vFOXcB60y_8PlnklPeHHwb62HG0nfOpo",
+    "source_sha256": "6c913e915757ec2be59b7ba17949d74c2691173559d03a1a56ea87374a58c843",
+    "target_digest": "abf8d874133c62784aeb71b8645864d6549c11c3f28954e77f84645eab217eea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Mahesh Krishna"
+    ],
+    "locator": "arXiv:2206.08154v1, §2, p. 6, Conjecture 2.5. The derivative is defined on p. 4.",
+    "path": "README.md",
+    "prior_credit": "Smale proved the scalar higher-order theorem, restated as Theorem 1.5. Krishna posed the C*-algebraic extension and proved its quadratic case in Theorem 2.6. TrureTuring’s pinned CStarSmaleHigherOrder.result gives a cubic counterexample in the supremum norm on ℂ × ℂ.",
+    "revision": "e91cac39139e111435bc0d043450a7d35bc084e9",
+    "sha256": "6c913e915757ec2be59b7ba17949d74c2691173559d03a1a56ea87374a58c843"
+  },
+  "source_digest": "6c913e915757ec2be59b7ba17949d74c2691173559d03a1a56ea87374a58c843",
+  "sources": {
+    "README.md": {
+      "sha256": "6c913e915757ec2be59b7ba17949d74c2691173559d03a1a56ea87374a58c843"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.Classes\nimport Mathlib.Algebra.Polynomial.Derivative\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [CommCStarAlgebra A] (n : ℕ), 2 ≤ n → ∀ (a : Fin n → A) (z : A),\n    let P : Polynomial A := ∏ j, (Polynomial.X - Polynomial.C (a j))\n    (Polynomial.derivative P).eval z ≠ 0 →\n    ∃ w : A, (Polynomial.derivative P).eval w = 0 ∧\n      ∀ k : ℕ, 2 ≤ k → k ≤ n →\n        ‖((Polynomial.derivative)^[k] P).eval z‖ / (k.factorial : ℝ) *\n          (‖P.eval z - P.eval w‖ ^ (k - 1) / ‖(Polynomial.derivative P).eval z‖ ^ k) ≤\n          (4 : ℝ) ^ (k - 1)\n",
+    "state": "preparing",
+    "target_digest": "abf8d874133c62784aeb71b8645864d6549c11c3f28954e77f84645eab217eea"
+  },
+  "target_id": "proposition"
+}

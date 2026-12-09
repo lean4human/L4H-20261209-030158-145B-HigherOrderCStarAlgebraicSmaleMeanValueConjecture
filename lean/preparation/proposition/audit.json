@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree two is included. Repeated roots are allowed, and the algebra may be a finite product.",
+      "clause": "algebra-and-degree",
+      "conclusion": "Each admissible tuple and point is subject to the higher-order conjecture.",
+      "definitions": "CommCStarAlgebra carries the complex scalar action, multiplication, involution, and C*-norm on a unital commutative algebra.",
+      "dependencies": "Mathlib.Analysis.CStarAlgebra.Classes and the finite type Fin n.",
+      "hypotheses": "The formal carrier is in Lean Type 0 and n is a natural number at least two.",
+      "nonvacuity": "Both ℂ and ℂ × ℂ are admissible algebras. The cubic witness uses three roots in ℂ × ℂ.",
+      "quantifiers": "The algebra, degree, tuple of roots, and evaluation point are universally quantified.",
+      "scope_and_credit": "K. Mahesh Krishna, arXiv:2206.08154v1, Conjecture 2.5, p. 6. The frozen assumptions disclose unital complex Type 0 algebras, and the counterexample lies in this class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct indices can have equal values and still supply separate factors.",
+      "clause": "split-factor-polynomial",
+      "conclusion": "The target uses exactly the source's split monic factor product.",
+      "definitions": "Polynomial.X and Polynomial.C express each monic linear factor. Polynomial.eval evaluates the product in A.",
+      "dependencies": "Mathlib.Algebra.Polynomial.Derivative and the commutative finite product.",
+      "hypotheses": "All a_j are elements of the same commutative algebra.",
+      "nonvacuity": "The three root pairs for the cubic reproduce x³ + 21x² + x and y³ − 3y in the two coordinates.",
+      "quantifiers": "There is one factor for each index in Fin n.",
+      "scope_and_credit": "The factorization is in Krishna's Conjecture 2.5. The omitted-factor definition of P′ is at the start of §2 on p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication excludes P′(z) = 0. A nonzero zero divisor is allowed by the source wording.",
+      "clause": "noncritical-input",
+      "conclusion": "The real norm of P′(z) is positive and its powers are valid denominators.",
+      "definitions": "The formal derivative evaluated at z equals the sum of factor products with one index omitted.",
+      "dependencies": "Polynomial.derivative_prod_finset and evaluation of finite sums and products give the omitted-factor identity.",
+      "hypotheses": "P′(z) is nonzero, as defined in §2.",
+      "nonvacuity": "At z = 0 the witness derivative is (1, −3), with inverse (1, −1/3).",
+      "quantifiers": "The implication is evaluated at each z in A.",
+      "scope_and_credit": "The noncritical gloss appears in Conjecture 2.1 and is used in Theorem 2.6. The fixed counterexample also meets an invertibility condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 only k = 2 is required. The existential assertion allows several possible witnesses.",
+      "clause": "common-critical-point",
+      "conclusion": "One w witnesses every inequality with 2 ≤ k ≤ n.",
+      "definitions": "A critical point w is a root of the evaluated formal derivative.",
+      "dependencies": "Polynomial.derivative, Polynomial.eval and the natural number order.",
+      "hypotheses": "w lies in the same algebra as z and satisfies P′(w) = 0.",
+      "nonvacuity": "The cubic has four critical points. The second coordinate of each is 1 or −1.",
+      "quantifiers": "The existential quantifier for w precedes the universal quantifier for k.",
+      "scope_and_credit": "The single existential binder and the displayed range appear together in Krishna's Conjecture 2.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 2 the right side is 4. At k = n the highest derivative is included.",
+      "clause": "higher-order-bound",
+      "conclusion": "The target preserves the two fractions, the exponent k on the denominator, and the upper bound 4^(k−1).",
+      "definitions": "The kth formal derivative is the kth iterate of Polynomial.derivative. Norms, factorial cast and quotients take values in ℝ.",
+      "dependencies": "Function.iterate, Nat.factorial, real field operations, and the C*-algebra norm.",
+      "hypotheses": "The guard 2 ≤ k makes k − 1 agree with ordinary subtraction. Noncriticality makes the first-derivative denominator positive.",
+      "nonvacuity": "For the cubic at z = 0 the derivative norms are 3 and 42. Every critical-value gap has norm at least 2, giving at least 14/3 at k = 2.",
+      "quantifiers": "The bound applies to every natural k from two through n at the common w.",
+      "scope_and_credit": "Smale proved the scalar theorem in reference [31], restated as Theorem 1.5. Krishna posed the algebraic extension and gave the quadratic proof. The fixed TrureTuring declaration proves the negation for the full frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "46088da3ed2bdc6ddd9a9855c1f358728c28d3539e3353a150d961d1cf46ffc0",
+  "repository": "lean4human/L4H-20261209-030158-145B-HigherOrderCStarAlgebraicSmaleMeanValueConjecture",
+  "reviewer_operation": "site-review-BfSu3x8Rqg0vFOXcB60y_8PlnklPeHHwb62HG0nfOpo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen revision retains the source's whole single quantified assertion, including the same critical point for all orders. Krishna's degree-two proof bounds the expression by 1/4, which implies the required bound 4. The last printed equality 1/4 = 4^(2−1) is a typographical error. The scalar theorem and the paper's norm, order and dynamics conjectures have distinct scopes. The two Dubinin–Sugawa entries in the batch correspond to Conjectures 3.1 and 3.2. The fixed proof uses a split cubic P(x,y) = (x³ + 21x² + x, y³ − 3y) at z = 0 and a lower bound 14/3 for the second-order term at every critical point. The exact pinned module compiles with the declared environment. The solution instantiates its result directly at the definitionally equal frozen target.",
+  "source_digest": "6c913e915757ec2be59b7ba17949d74c2691173559d03a1a56ea87374a58c843",
+  "target_id": "proposition"
+}
